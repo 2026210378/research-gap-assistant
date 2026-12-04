@@ -1,0 +1,33 @@
+# ===== 密钥 / 凭证（禁止入库）=====
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*token*
+*secret*
+*credential*
+
+# ===== 压缩包 / 二进制交付包 =====
+*.zip
+*.rar
+*.7z
+
+# ===== 原型测试导出稿（非交付材料）=====
+生成式人工智能对就业的影响_*.md
+
+# ===== 文档原件（过程稿不入库，只留 markdown 记录）=====
+*.pdf
+*.docx
+*.xlsx
+*.pptx
+
+# ===== 临时 / 日志 / 系统文件 =====
+*.tmp
+*.log
+*.cache
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/

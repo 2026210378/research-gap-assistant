@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文献缺口挖掘助手 · 交互原型</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 登录 -->
+    <section id="login-screen" class="login-screen">
+      <div class="login-card">
+        <div class="brand-mark">RG</div>
+        <h1>文献缺口挖掘助手</h1>
+        <p class="subtitle">Research-Gap Mining Assistant · 交互原型</p>
+        <form id="login-form" autocomplete="off">
+          <label>演示账号
+            <input id="login-user" value="demo" readonly>
+          </label>
+          <label>演示密码
+            <input id="login-pass" type="password" value="demo1234" readonly>
+          </label>
+          <p class="login-note">公网演示仅提供 1 个预置账号；不开放注册、不提供找回密码。</p>
+          <p class="login-note privacy">本演示不保存 PDF 原文与解析全文；对话记忆会保留「对话消息 + 上传文献清单 + 分析结果」用于回溯，可清空。AI 对话会把相关上下文发送至 DeepSeek；分析会调用 DeepSeek 与云 OCR。请勿上传涉密/未公开材料。</p>
+          <button type="submit" class="btn primary block">登录演示</button>
+          <p class="login-error hidden" id="login-error">账号或密码错误，请使用预置演示账号。</p>
+        </form>
+        <p class="login-foot">原型仅用于流程体验：文件选择只显示清单，不解析正文。</p>
+      </div>
+    </section>
+
+    <!-- 主应用 -->
+    <section id="app-screen" class="app-screen hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-mark small">RG</div>
+          <div>
+            <div class="app-title">文献缺口挖掘助手</div>
+            <div class="app-sub" id="session-label">未开始会话</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="badge session-only">PDF/全文不保存</span>
+          <button class="btn ghost small" data-action="open-history">对话历史</button>
+          <button class="btn ghost small" id="lang-toggle" data-action="toggle-lang">EN</button>
+          <button class="btn ghost small" data-action="logout">退出登录</button>
+        </div>
+      </header>
+
+      <nav class="steps" id="steps" aria-label="六步向导"></nav>
+
+      <main class="workspace" id="step-content"></main>
+
+      <footer class="statusbar">
+        <span id="status-hint">第 1 步 · 新建会话</span>
+        <span class="status-right">
+          <span id="status-papers">0 篇</span>
+          <span id="status-token">token 0</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span>公网演示 · 单一账号 · PDF/全文不保存 · 对话记忆可清空</span>
+        </span>
+      </footer>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <div id="modal-root" class="modal-root hidden"></div>
+    <aside id="evidence-drawer" class="drawer evidence-drawer hidden" aria-label="原文证据"></aside>
+    <aside id="chat-drawer" class="drawer chat-drawer hidden" aria-label="AI 对话"></aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

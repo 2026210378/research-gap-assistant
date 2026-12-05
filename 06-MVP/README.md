@@ -1,6 +1,6 @@
 # 06-MVP · Lumen（文献缺口挖掘助手）
 
-> **Hands off the chores, head on the research.** —— 卸下繁琐琐事，专注研究创造。
+> **Hands off the chores, head on the research.**
 
 - 版本：v0.7.0（M5-A 安全/限额 + translations 持久化闭环）
 - 依据：`04-PRD.md` v0.7、`01-需求确认清单.md` v0.12

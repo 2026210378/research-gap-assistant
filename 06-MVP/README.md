@@ -4,6 +4,14 @@
 - 依据：`04-PRD.md` v0.7、`01-需求确认清单.md` v0.12
 - 技术栈：FastAPI + SQLite（运行期缓存）+ 外部私有 HF Dataset（对话记忆持久化）+ 原生 HTML/CSS/JS
 
+## 公网演示地址
+
+- 常驻演示链接（不依赖本机开机）：https://research-gap-assistant.onrender.com
+- 登录账号：`demo`（密码由服务端环境变量 `DEMO_PASSWORD` 配置，不在仓库中）。
+- 部署方式：Render 免费档 Web Service，连接 GitHub `main` 分支，根目录 `06-MVP/`，Python 3.12，启动命令 `uvicorn app.main:app --host 0.0.0.0 --port $PORT`，健康检查路径 `/api/health`。
+- 说明：免费档闲置约 15 分钟会休眠，首次点开冷启动约 1 分钟，随后恢复正常；`HF_TOKEN` 未配置时对话记忆降级为当次会话内存，不影响启动与主要功能。
+- 本地运行：见下文「本地启动」，默认 `http://127.0.0.1:7860`。
+
 ## 当前进度（M5-A）
 
 已完成：

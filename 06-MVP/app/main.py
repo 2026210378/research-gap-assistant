@@ -179,7 +179,7 @@ def _apply_security_headers(response: Any) -> None:
 
 
 app = FastAPI(
-    title="文献缺口挖掘助手",
+    title="Lumen",
     version="0.7.0",
     docs_url=None,
     redoc_url=None,

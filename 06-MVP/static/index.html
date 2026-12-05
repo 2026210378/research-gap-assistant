@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>文献缺口挖掘助手 · Research Gap Mining</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div id="app">
+    <section id="login-screen" class="login-screen">
+      <div class="login-card">
+        <button class="btn ghost small login-lang" data-action="toggle-lang" type="button">EN</button>
+        <div class="brand-mark">RG</div>
+        <h1 data-i18n="appTitle">文献缺口挖掘助手</h1>
+        <p class="subtitle" data-i18n="appSubtitle">Research-Gap Mining Assistant · 公网演示</p>
+        <form id="login-form" autocomplete="on">
+          <label>
+            <span data-i18n="demoAccount">演示账号</span>
+            <input id="login-user" name="username" autocomplete="username" maxlength="80" placeholder="demo" required>
+          </label>
+          <label>
+            <span data-i18n="demoPassword">演示密码</span>
+            <input id="login-pass" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+          </label>
+          <p class="login-note" data-i18n="singleAccountNote">公网演示仅提供 1 个预置账号；不开放注册、不提供找回密码。</p>
+          <p class="login-note privacy" data-i18n="loginPrivacy">公网演示不保存 PDF 原文与解析全文；对话记忆会保存对话、上传文献清单与分析结果用于回溯，可清空。AI 对话会把相关上下文发送至 DeepSeek；分析调用 DeepSeek 与云 OCR。请勿上传涉密/未公开材料。</p>
+          <button type="submit" class="btn primary block" id="login-submit" data-i18n="loginButton">登录演示</button>
+          <p class="login-error hidden" id="login-error" role="alert"></p>
+        </form>
+        <p class="login-foot" data-i18n="loginFoot">公网演示 · 单一账号 · PDF/全文不保存 · 对话记忆可清空</p>
+      </div>
+    </section>
+
+    <section id="app-screen" class="app-screen hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-mark small">RG</div>
+          <div>
+            <div class="app-title" data-i18n="appTitle">文献缺口挖掘助手</div>
+            <div class="app-sub" id="session-label">—</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="badge session-only" data-i18n="noFullTextBadge">PDF/全文不保存</span>
+          <button class="btn ghost small" data-action="open-history" type="button" data-i18n="historyButton">对话历史</button>
+          <button class="btn ghost small" id="lang-toggle" data-action="toggle-lang" type="button">EN</button>
+          <button class="btn ghost small" data-action="logout" type="button" data-i18n="logoutButton">退出登录</button>
+        </div>
+      </header>
+
+      <nav class="steps" id="steps" aria-label="Wizard steps"></nav>
+      <div id="storage-warning" class="storage-warning hidden" role="alert"></div>
+      <main class="workspace" id="step-content"></main>
+
+      <footer class="statusbar">
+        <span id="status-hint"></span>
+        <span class="status-right">
+          <span id="status-papers"></span>
+          <span id="status-token">token 0</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span data-i18n="statusPrivacy">PDF/全文不保存 · 对话记忆可清空</span>
+        </span>
+      </footer>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <div id="modal-root" class="modal-root hidden"></div>
+    <aside id="evidence-drawer" class="drawer evidence-drawer hidden" aria-label="Evidence reader"></aside>
+    <aside id="chat-drawer" class="drawer chat-drawer hidden" aria-label="AI chat"></aside>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

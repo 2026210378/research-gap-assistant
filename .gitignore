@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+secrets.env
 *.key
 *.pem
 *.pfx
@@ -9,15 +10,33 @@
 *secret*
 *credential*
 
+# ===== 运行数据 / 数据库 =====
+06-MVP/data/
+06-MVP/backups/
+backups/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# ===== Python / 虚拟环境 / 缓存 =====
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+.pytest_cache/
+.mypy_cache/
+
 # ===== 压缩包 / 二进制交付包 =====
 *.zip
 *.rar
 *.7z
+# 版本快照必须入库（不含密钥/数据）
+!versions/*.zip
 
-# ===== 原型测试导出稿（非交付材料）=====
-生成式人工智能对就业的影响_*.md
-
-# ===== 文档原件（过程稿不入库，只留 markdown 记录）=====
+# ===== 文档原件（只保留 markdown 过程记录）=====
 *.pdf
 *.docx
 *.xlsx
@@ -30,4 +49,3 @@
 .DS_Store
 Thumbs.db
 node_modules/
-__pycache__/

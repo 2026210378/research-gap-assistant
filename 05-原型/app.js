@@ -311,6 +311,26 @@ function goStep(n) {
 /* ---------------- 第 1 步 ---------------- */
 function renderStep1() {
   $('#step-content').innerHTML = `
+    <div class="welcome-hero">
+      <div class="welcome-orb"></div>
+      <div class="welcome-copy">
+        <span class="eyebrow">Research Gap Mining · 欢迎</span>
+        <h1>你好，我是你的文献缺口挖掘助手 👋</h1>
+        <p>把你手头的一批文献交给我：我会逐篇读出研究问题、方法、数据与结论，跨篇找出四类研究缺口，再给你 3–5 个带原文证据的选题建议与研究设计草案。每条依据都能回到原文页码，先看证据，再决定选题。</p>
+        <div class="feature-grid">
+          <div class="feature"><span>🔎</span><b>四类缺口</b><small>结论冲突 / 方法与数据 / 未来工作 / 跨文献空白</small></div>
+          <div class="feature"><span>📌</span><b>证据可回溯</b><small>点击证据回到原文页码并高亮原句</small></div>
+          <div class="feature"><span>🧭</span><b>选题可比较</b><small>证据强度、可行性、创新性可视化</small></div>
+        </div>
+        <div class="guide-steps">
+          <div class="guide-step"><i>1</i><b>新建会话</b><span>填名称与主题</span></div>
+          <div class="guide-step"><i>2</i><b>导入 3–60 篇</b><span>PDF / 粘贴 / 检索</span></div>
+          <div class="guide-step"><i>3</i><b>分析并导出</b><span>看选题、核证据</span></div>
+        </div>
+        <button class="btn primary" data-action="focus-new-session">开始新建会话 →</button>
+      </div>
+    </div>
+
     <div class="panel">
       <div class="panel-head">
         <div><h2>新建分析会话</h2><p>单次会话 3–60 篇；退出/超时后当前会话清空；对话记忆保留，可在「对话历史」只读回看。</p></div>
@@ -616,29 +636,50 @@ function renderStep4() {
   const stages = stageNames.map((name, i) => {
     const done = a.stage > i || a.done;
     const active = a.running && a.stage === i;
-    let val = '';
+    let val = '—';
     if (i === 0) val = `${Math.min(a.readDone, total)} / ${total}`;
-    if (i === 1) val = a.stage > 1 || a.done ? '完成' : (a.running && a.stage === 1 ? '进行中' : '—');
-    if (i === 2) val = a.stage > 2 || a.done ? '完成' : (a.running && a.stage === 2 ? '进行中' : '—');
-    if (i === 3) val = a.stage > 3 || a.done ? '完成' : (a.running && a.stage === 3 ? '进行中' : '—');
-    return `<div class="stage ${done ? 'done' : ''} ${active ? 'active' : ''}"><span class="dotmark">${done ? '✓' : (active ? '…' : i + 1)}</span><span class="grow">${name}</span><span class="val">${val}</span></div>`;
+    if (i === 1) val = a.stage > 1 || a.done ? '完成' : (active ? '进行中' : '—');
+    if (i === 2) val = a.stage > 2 || a.done ? '完成' : (active ? '进行中' : '—');
+    if (i === 3) val = a.stage > 3 || a.done ? '完成' : (active ? '进行中' : '—');
+    const width = i === 0
+      ? Math.round((a.done ? 1 : Math.min(1, a.readDone / Math.max(1, total))) * 100)
+      : (done ? 100 : (active ? 48 : 0));
+    return `<div class="stage ${done ? 'done' : ''} ${active ? 'active' : ''}">
+      <span class="dotmark">${done ? '✓' : (active ? '…' : i + 1)}</span>
+      <span class="stage-name">${name}</span>
+      <span class="grow"><i style="width:${width}%"></i></span>
+      <span class="val">${val}</span>
+    </div>`;
   }).join('');
   const pct = a.done ? 100 : (a.running ? Math.round(((a.stage + (a.stage === 0 ? (a.readDone / Math.max(1, total)) : 1)) / 4) * 100) : 0);
+  const outputBars = a.done
+    ? barList([
+        { label: '缺口', value: Math.min(100, state.gaps.length * 20), display: state.gaps.length, cls: 'violet' },
+        { label: '选题', value: Math.min(100, state.topics.length * 25), display: state.topics.length, cls: 'green' },
+        { label: '证据', value: Math.min(100, state.evidence.length * 12.5), display: state.evidence.length },
+      ])
+    : '<div class="empty">分析完成后展示缺口 / 选题 / 证据的产出分布</div>';
   $('#step-content').innerHTML = `
     <div class="panel">
       <div class="panel-head">
-        <div><h2>分析</h2><p>原型模拟 60 篇分析流程；正式版在 Hugging Face Space 上后台执行，60 篇目标 60 分钟内。</p></div>
+        <div><h2>分析</h2><p>原型模拟分析流程；正式版在 Hugging Face Space 后台执行，60 篇目标 60 分钟内。</p></div>
         <span class="pill ${a.done ? 'ok' : (a.running ? 'warn' : 'neutral')}">${a.done ? '已完成' : (a.running ? '进行中' : '未开始')}</span>
       </div>
-      <div class="grid-4">
-        <div class="stat"><div class="k">可分析文献</div><div class="v">${total} <small>篇</small></div></div>
-        <div class="stat"><div class="k">输出语言</div><div class="v" style="font-size:18px">${state.session.language === 'zh' ? '简体中文' : 'English'}</div></div>
-        <div class="stat"><div class="k">同时分析篇数</div><div class="v">2 <small>路</small></div></div>
-        <div class="stat"><div class="k">累计 token</div><div class="v">${a.tokens} <small>tokens</small></div></div>
+      <div class="analysis-hero">
+        ${scoreRing(pct, '总进度', true)}
+        <div class="grid-4" style="flex:1; min-width:280px">
+          <div class="stat"><div class="k">可分析文献</div><div class="v">${total} <small>篇</small></div></div>
+          <div class="stat"><div class="k">输出语言</div><div class="v" style="font-size:18px">${state.session.language === 'zh' ? '简体中文' : 'English'}</div></div>
+          <div class="stat"><div class="k">同时分析篇数</div><div class="v">2 <small>路</small></div></div>
+          <div class="stat"><div class="k">累计 token</div><div class="v">${a.tokens} <small>tokens</small></div></div>
+        </div>
       </div>
-      <div style="margin-top:18px" class="progress"><i style="width:${pct}%"></i></div>
-      <div class="stage-list">${stages}</div>
-      <p class="hint" style="margin-top:12px">限额：单会话 ≤60 篇；同一账号每日 ≤3 次完整分析；超过会提示。当前已发起 ${a.analysesToday} 次。</p>
+      <div class="viz-grid">
+        <div class="chart-card"><h3>分析阶段</h3><div class="stage-list">${stages}</div></div>
+        <div class="chart-card"><h3>产出预览</h3>${outputBars}
+          <p class="hint" style="margin-top:10px">限额：单会话 ≤60 篇；每日 ≤3 次完整分析；当前已发起 ${a.analysesToday} 次。</p>
+        </div>
+      </div>
       <div class="action-bar">
         <div class="left">第 4 / 6 步 · ${a.running ? `当前：${stageNames[a.stage] || '准备中'}` : (a.done ? '分析完成' : '点击开始分析')}</div>
         <div class="btn-row">
@@ -698,7 +739,13 @@ function buildResults() {
       : e.quote,
   }));
   state.gaps = GAP_SEED.map((g) => ({ ...g, refs: g.refs.slice() }));
-  state.topics = TOPIC_SEED.map((t) => ({ ...t }));
+  const topicMetrics = [
+    { evidence: 92, feasibility: 84, novelty: 78, effort: 72, overall: 88, reason: 'G1 有两条直接对立的结论证据，冲突点清晰；复现与跨中心校准的数据门槛较低，最容易在开题周期内做出可检验结果。' },
+    { evidence: 84, feasibility: 76, novelty: 72, effort: 58, overall: 76, reason: 'G2 指向样本量与数据来源的共性缺口；构建外部验证基准的工作量偏大，但产出可复用，适合作为方法学贡献。' },
+    { evidence: 78, feasibility: 70, novelty: 82, effort: 74, overall: 74, reason: 'G3 是作者亲自写下的未来工作，选题依据最直接；低资源语言证据对齐的新意较高，但需要额外语料。' },
+    { evidence: 74, feasibility: 68, novelty: 86, effort: 62, overall: 72, reason: 'G4 把两个单篇空白组合成联合问题，创新性最高；风险是跨领域数据与评价指标需要重新设计。' },
+  ];
+  state.topics = TOPIC_SEED.map((t, i) => ({ ...t, metrics: topicMetrics[i], reason: topicMetrics[i].reason }));
   state.plagiarism = PLAGIARISM_SEED.map((p) => ({ ...p, aTitle: title(p.a), bTitle: title(p.b) }));
   state.messages.push({
     role: 'ai',
@@ -771,31 +818,144 @@ function renderResultMain() {
   if (tab === 'citations') main.innerHTML = renderCitations();
 }
 
+/* ---------------- 数据可视化 ---------------- */
+function donutChart(segments, centerLabel) {
+  const total = segments.reduce((sum, s) => sum + s.value, 0) || 1;
+  let acc = 0;
+  const stops = segments.map((s) => {
+    const start = (acc / total) * 360;
+    acc += s.value;
+    const end = (acc / total) * 360;
+    return `${s.color} ${start}deg ${end}deg`;
+  }).join(', ');
+  return `<div class="donut" style="background: conic-gradient(${stops})"><div class="donut-hole"><b>${total}</b><span>${esc(centerLabel)}</span></div></div>`;
+}
+
+function legendRows(segments) {
+  const total = segments.reduce((sum, s) => sum + s.value, 0) || 1;
+  return segments.map((s) => `<div class="legend-row"><i style="background:${s.color}"></i>${esc(s.label)}<b>${s.value} · ${Math.round(s.value / total * 100)}%</b></div>`).join('');
+}
+
+function barList(items) {
+  return `<div class="bar-list">${items.map((it) => `
+    <div class="bar-row"><span>${esc(it.label)}</span>
+      <div class="bar-track"><div class="bar-fill ${it.cls || ''}" style="width:${Math.max(0, Math.min(100, it.value))}%"></div></div>
+      <b style="color:var(--ink);font-size:11px;text-align:right">${it.display !== undefined ? it.display : it.value}</b>
+    </div>`).join('')}</div>`;
+}
+
+function scoreRing(value, label, large = false) {
+  const deg = Math.max(0, Math.min(100, value)) * 3.6;
+  return `<div class="score-ring ${large ? 'large' : ''}" style="background: conic-gradient(from -90deg, #22d3ee 0deg, #a78bfa ${deg}deg, rgba(255,255,255,.08) ${deg}deg)">
+    <div class="inner"><b>${value}</b><span>${esc(label)}</span></div>
+  </div>`;
+}
+
+function radarChart(metrics, id) {
+  const labels = ['证据强度', '可行性', '创新性', '工作量可控'];
+  const values = [metrics.evidence, metrics.feasibility, metrics.novelty, metrics.effort];
+  const cx = 100, cy = 104, r = 68;
+  const point = (i, ratio) => {
+    const angle = (-90 + i * 90) * Math.PI / 180;
+    return [cx + Math.cos(angle) * r * ratio, cy + Math.sin(angle) * r * ratio];
+  };
+  const rings = [0.25, 0.5, 0.75, 1].map((ratio) => {
+    const pts = labels.map((_, i) => point(i, ratio).map((n) => n.toFixed(1)).join(',')).join(' ');
+    return `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>`;
+  }).join('');
+  const axes = labels.map((_, i) => {
+    const [x, y] = point(i, 1);
+    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.1)"/>`;
+  }).join('');
+  const poly = labels.map((_, i) => point(i, values[i] / 100).map((n) => n.toFixed(1)).join(',')).join(' ');
+  const dots = labels.map((_, i) => {
+    const [x, y] = point(i, values[i] / 100);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#22d3ee" stroke="#06101f" stroke-width="1.5"/>`;
+  }).join('');
+  const texts = labels.map((label, i) => {
+    const [x, y] = point(i, 1.26);
+    return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="#93a4bd" font-size="10" text-anchor="middle" dominant-baseline="middle">${label}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 200 210" width="100%" height="210" role="img" aria-label="选题四维评分">
+    <defs><linearGradient id="radar-${esc(id)}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="100%" stop-color="#f472b6" stop-opacity=".35"/>
+    </linearGradient></defs>
+    ${rings}${axes}
+    <polygon points="${poly}" fill="url(#radar-${esc(id)})" stroke="#a5f3fc" stroke-width="1.6"/>
+    ${dots}${texts}
+  </svg>`;
+}
+
 function renderOverview() {
   const counts = [0, 1, 2, 3].map((t) => state.gaps.filter((g) => g.type === t).length);
+  const colors = ['#fb7185', '#fbbf24', '#60a5fa', '#34d399'];
+  const segments = TYPE_NAMES.map((name, t) => ({ label: name, value: counts[t], color: colors[t] }));
+  const located = state.evidence.filter((e) => e.status === 'located').length;
+  const manual = state.evidence.filter((e) => e.status === 'manual_review').length;
+  const ranked = state.topics.slice().sort((a, b) => (b.metrics?.overall || 0) - (a.metrics?.overall || 0));
+  const top = ranked[0];
   return `
     <div class="panel">
-      <div class="panel-head"><div><h2>概览</h2><p>先看选题，再逐条核对缺口与证据。</p></div></div>
+      <div class="panel-head"><div><h2>结果总览</h2><p>先看数据洞察，再逐条核对缺口与证据；选题评分用于比较，不替代你的判断。</p></div><span class="pill ok">分析完成</span></div>
       <div class="grid-4">
         <div class="stat"><div class="k">文献</div><div class="v">${state.papers.length} <small>篇</small></div></div>
         <div class="stat"><div class="k">缺口</div><div class="v">${state.gaps.length} <small>个</small></div></div>
         <div class="stat"><div class="k">选题</div><div class="v">${state.topics.length} <small>个</small></div></div>
         <div class="stat"><div class="k">证据</div><div class="v">${state.evidence.length} <small>条</small></div></div>
       </div>
-      <div class="grid-4" style="margin-top:14px">
-        ${TYPE_NAMES.map((name, t) => `<div class="stat"><div class="k">${name}</div><div class="v">${counts[t]} <small>个</small></div></div>`).join('')}
+      <div class="viz-grid">
+        <div class="chart-card">
+          <h3>四类缺口分布</h3>
+          <div class="chart-flex">${donutChart(segments, '缺口')}<div class="legend">${legendRows(segments)}</div></div>
+        </div>
+        <div class="chart-card">
+          <h3>证据定位状态</h3>
+          ${barList([
+            { label: '已定位', value: state.evidence.length ? Math.round(located / state.evidence.length * 100) : 0, display: `${located} 条`, cls: 'green' },
+            { label: '需人工核对', value: state.evidence.length ? Math.round(manual / state.evidence.length * 100) : 0, display: `${manual} 条`, cls: 'violet' },
+          ])}
+          <p class="hint">验收抽检仍要求 100% 命中；需人工核对仅作异常兜底。</p>
+        </div>
+      </div>
+      <div class="viz-grid">
+        <div class="chart-card">
+          <h3>选题综合评分</h3>
+          ${barList(ranked.map((t) => ({ label: t.id + ' · ' + t.title.slice(0, 8), value: t.metrics?.overall || 0, display: `${t.metrics?.overall || 0} 分` })))}
+        </div>
+        <div class="chart-card">
+          <h3>为什么优先这个选题</h3>
+          ${top ? `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+            ${scoreRing(top.metrics.overall, '推荐指数', true)}
+            <div style="flex:1;min-width:200px"><b>${esc(top.title)}</b><p class="small" style="margin:6px 0 0;color:#c7d5e8">${esc(top.reason || '')}</p>
+            <div class="small muted" style="margin-top:6px">依据：${top.refs.map(esc).join('、')}</div></div>
+          </div>` : '<div class="empty">暂无选题</div>'}
+        </div>
       </div>
       <div style="margin-top:18px">
-        <h3 style="font-size:15px;margin:0 0 10px">选题优先</h3>
-        <div class="cards">${state.topics.slice(0, 3).map((t) => topicCard(t)).join('')}</div>
+        <h3 style="font-size:15px;margin:0 0 10px">优选课题</h3>
+        <div class="cards">${ranked.slice(0, 3).map((t) => topicCard(t)).join('')}</div>
       </div>
     </div>`;
 }
 
 function topicCard(t) {
+  const m = t.metrics || { evidence: 0, feasibility: 0, novelty: 0, effort: 0, overall: 0 };
   return `<div class="card">
-    <h3>${esc(t.title)}</h3>
-    <div class="desc">${esc(t.q)}</div>
+    <div class="topic-top">
+      <div class="grow">
+        <span class="pill blue">${m.overall} 分 · 推荐指数</span>
+        <h3 style="margin-top:6px">${esc(t.title)}</h3>
+        <div class="desc">${esc(t.q)}</div>
+      </div>
+      ${scoreRing(m.overall, '综合', false)}
+    </div>
+    <div class="topic-reason">💡 ${esc(t.reason || '依据缺口与证据综合评分。')}</div>
+    <div class="metric-mini">
+      <div><b>${m.evidence}</b><span>证据强度</span></div>
+      <div><b>${m.feasibility}</b><span>可行性</span></div>
+      <div><b>${m.novelty}</b><span>创新性</span></div>
+      <div><b>${m.effort}</b><span>工作量可控</span></div>
+    </div>
     <div class="small muted">可行性：${t.feas.map(esc).join(' · ')}</div>
     <div class="foot">
       <button class="btn small" data-action="open-topic" data-id="${t.id}">查看依据</button>
@@ -805,9 +965,19 @@ function topicCard(t) {
 }
 
 function renderTopics() {
+  const ranked = state.topics.slice().sort((a, b) => (b.metrics?.overall || 0) - (a.metrics?.overall || 0));
   return `<div class="panel">
-    <div class="panel-head"><div><h2>选题与研究设计</h2><p>每个选题引用已有缺口/证据；无依据的选题不输出。</p></div><span class="pill ok">${state.topics.length} 个</span></div>
-    <div class="cards">${state.topics.map(topicCard).join('')}</div>
+    <div class="panel-head"><div><h2>选题与研究设计</h2><p>每个选题引用已有缺口/证据；评分用于比较，点击「查看依据」核对原文。</p></div><span class="pill ok">${state.topics.length} 个</span></div>
+    <div class="viz-grid">
+      <div class="chart-card"><h3>选题综合评分对比</h3>
+        ${barList(ranked.map((t) => ({ label: t.id + ' · ' + t.title.slice(0, 8), value: t.metrics?.overall || 0, display: `${t.metrics?.overall || 0} 分` })))}
+      </div>
+      <div class="chart-card"><h3>评分口径</h3>
+        <p class="small muted" style="margin:0">证据强度：支撑该选题的缺口/证据数量与一致性；可行性：数据可得性与方法成熟度；创新性：与现有工作的差异度；工作量可控：在开题/论文周期内可完成。</p>
+        ${ranked[0] ? `<div style="display:flex;gap:14px;align-items:center;margin-top:12px">${scoreRing(ranked[0].metrics.overall, '最高分', false)}<div class="small"><b>${esc(ranked[0].title)}</b><div class="muted">${esc(ranked[0].reason || '')}</div></div></div>` : ''}
+      </div>
+    </div>
+    <div class="cards" style="margin-top:14px">${ranked.map(topicCard).join('')}</div>
   </div>`;
 }
 
@@ -1227,6 +1397,11 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (action === 'goto-step') { goStep(Number(btn.dataset.step)); return; }
+  if (action === 'focus-new-session') {
+    const el = $('#s-name');
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el.focus(), 320); }
+    return;
+  }
   if (action === 'create-session') { createSession(); return; }
   if (action === 'import-tab') { renderImportPane(btn.dataset.tab); return; }
   if (action === 'pick-files') { pickFiles(); return; }
@@ -1337,7 +1512,13 @@ function openTopic(id) {
     const e = state.evidence.find((x) => x.id === rid);
     return g ? `缺口 ${g.id}：${g.desc}` : (e ? `证据 ${e.id}：《${e.paperTitle}》第 ${e.page} 页` : rid);
   });
-  showModal('选题依据', `<h3 style="margin-top:0">${esc(t.title)}</h3><p>${esc(t.q)}</p><p class="muted">${esc(t.entry)}</p>
+  showModal('选题依据 · ' + t.id, `
+    <div class="chart-flex" style="margin-bottom:12px">
+      ${scoreRing(t.metrics?.overall || 0, '综合评分', true)}
+      <div style="flex:1;min-width:220px">${radarChart(t.metrics || { evidence: 0, feasibility: 0, novelty: 0, effort: 0 }, t.id)}</div>
+    </div>
+    <div class="topic-reason" style="margin-bottom:12px">💡 ${esc(t.reason || '依据缺口与证据综合评分。')}</div>
+    <h3 style="margin-top:0">${esc(t.title)}</h3><p>${esc(t.q)}</p><p class="muted">${esc(t.entry)}</p>
     <h4 style="font-size:13px">依据</h4><ul>${refs.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
     <h4 style="font-size:13px">研究设计</h4><p class="small">方法：${esc(t.design.method)}<br>数据：${esc(t.design.data)}<br>创新点：${esc(t.design.innovation)}</p>`,
     `<button class="btn primary" data-action="close-modal">关闭</button>`);

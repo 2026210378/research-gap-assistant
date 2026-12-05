@@ -1,4 +1,4 @@
-/* 文献缺口挖掘助手 · 交互原型
+/* Lumen · 交互原型
  * 纯前端、无后端；PDF 原文/解析全文不持久化；对话记忆存 localStorage（模拟外部存储）。
  * 文件选择只显示清单，不解析正文。
  */
@@ -315,7 +315,7 @@ function renderStep1() {
       <div class="welcome-orb"></div>
       <div class="welcome-copy">
         <span class="eyebrow">Research Gap Mining · 欢迎</span>
-        <h1>你好，我是你的文献缺口挖掘助手 👋</h1>
+        <h1>你好，我是 Lumen 👋</h1>
         <p>把你手头的一批文献交给我：我会逐篇读出研究问题、方法、数据与结论，跨篇找出四类研究缺口，再给你 3–5 个带原文证据的选题建议与研究设计草案。每条依据都能回到原文页码，先看证据，再决定选题。</p>
         <div class="feature-grid">
           <div class="feature"><span>🔎</span><b>四类缺口</b><small>结论冲突 / 方法与数据 / 未来工作 / 跨文献空白</small></div>

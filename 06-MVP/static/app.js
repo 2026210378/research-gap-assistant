@@ -31,7 +31,7 @@
   const I18N = {
     zh: {
       appTitle: 'Lumen',
-      appSubtitle: '卸下繁琐琐事，专注研究创造',
+      appSubtitle: 'Hands off the chores, head on the research.',
       demoAccount: '演示账号',
       demoPassword: '演示密码',
       singleAccountNote: '公网演示仅提供 1 个预置账号；不开放注册、不提供找回密码。',

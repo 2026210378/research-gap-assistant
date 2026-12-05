@@ -1,4 +1,4 @@
-/* 文献缺口挖掘助手 · M4-B
+/* Lumen · M4-B
  * 真实后端 API 驱动；无模拟数据。
  */
 (() => {
@@ -30,7 +30,7 @@
 
   const I18N = {
     zh: {
-      appTitle: '文献缺口挖掘助手',
+      appTitle: 'Lumen',
       appSubtitle: 'Research-Gap Mining Assistant · 公网演示',
       demoAccount: '演示账号',
       demoPassword: '演示密码',
@@ -44,7 +44,7 @@
       statusPrivacy: 'PDF/全文不保存 · 对话记忆可清空',
     },
     en: {
-      appTitle: 'Research Gap Mining Assistant',
+      appTitle: 'Lumen',
       appSubtitle: 'Research-Gap Mining Assistant · Public Demo',
       demoAccount: 'Demo account',
       demoPassword: 'Demo password',
@@ -170,7 +170,7 @@
       element.textContent = state.lang === 'zh' ? 'EN' : '中文';
       element.setAttribute('aria-label', state.lang === 'zh' ? 'Switch to English' : '切换到中文');
     });
-    document.title = tr('文献缺口挖掘助手 · MVP', 'Research Gap Mining Assistant · MVP');
+    document.title = tr('Lumen · MVP', 'Lumen · MVP');
   }
 
   function setLanguage(lang) {
@@ -815,7 +815,7 @@
         <div class="welcome-orb"></div>
         <div class="welcome-copy">
           <span class="eyebrow">${esc(tr('Research Gap Mining · 欢迎', 'Research Gap Mining · Welcome'))}</span>
-          <h1>${esc(tr('你好，我是你的文献缺口挖掘助手', 'Hi, I am your research-gap mining assistant'))}</h1>
+          <h1>${esc(tr('你好，我是 Lumen', 'Hi, I am Lumen'))}</h1>
           <p>${esc(tr(
             '把一批文献交给我：我会保留页码证据，找出结论冲突、方法与数据缺口、作者自述未来工作和跨文献空白，并给出 3–5 个带证据的选题与研究设计草案。',
             'Give me a batch of papers. I will keep page-level evidence, identify conclusion conflicts, method/data gaps, author-stated future work and cross-literature gaps, then propose 3–5 evidence-backed topics with research designs.'

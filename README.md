@@ -13,7 +13,9 @@
 
 ## 公网演示
 
-公网链接待部署平台确认后补充。2026-12-05 实测 HF 免费 Docker Space 需 PRO（402）；用户选择先完成代码/测试/GitHub/过程包，部署平台稍后确定。
+- 线上地址：https://research-gap-assistant.onrender.com （Render 免费档 Web Service，production）
+- 登录：单一演示账号，密码由部署者在 Render Secrets 配置；`/api/health` 返回 `ok`、`app_env=production`。
+- 免费档闲置约 15 分钟休眠，冷启动约 1 分钟。
 
 ## 本地运行
 
@@ -30,10 +32,10 @@ uvicorn app.main:app --host 127.0.0.1 --port 7860
 
 ## 部署与冷启动
 
-- 目标形态：Hugging Face Spaces Docker（`gap-miner-demo`）+ 私有 Dataset（`gap-miner-memory`）；Space 需在 Settings → Secrets 配置 `DEEPSEEK_*`、`BAIDU_OCR_*`、`HF_TOKEN`、`HF_DATASET=2026210378-zm/gap-miner-memory`、`DEMO_*`、`SESSION_SECRET`，Space 内 `HF_ENDPOINT=https://huggingface.co`。
-- 免费 Docker Space 当前返回 402（free cpu-basic 需 PRO）；平台/订阅尚未确定，公网链接待补。
-- Space 休眠/重启后当前会话临时 PDF/页文本清空；对话记忆在外部 HF Dataset 可用时自动 pull。未配置/不可用时界面提示「外部对话存储未配置/不可用，重启可能丢失；PDF 原文仍不保存」。HF Dataset 写入仅在同步/分析/对话等动作后 best-effort 进行。
+- 目标形态：Render 免费档 Web Service（rootDir `06-MVP/`，Python 3.12.11，`uvicorn app.main:app --host 0.0.0.0 --port $PORT`，健康检查 `/api/health`）；对话记忆外部私有 HF Dataset（`gap-miner-memory`）。
+- 线上环境变量在 Render Dashboard 配置：`DEMO_USERNAME`、`DEMO_PASSWORD`、`SESSION_SECRET`、`DEEPSEEK_*`、`BAIDU_OCR_*`、`HF_TOKEN`、`HF_DATASET=2026210378-zm/gap-miner-memory`、`PYTHON_VERSION=3.12.11`、`APP_ENV=production`。
+- 实例休眠/重启后当前会话临时 PDF/页文本清空；对话记忆在外部 HF Dataset 可用时自动 pull。未配置/不可用时界面提示「外部对话存储未配置/不可用，重启可能丢失；PDF 原文仍不保存」。HF Dataset 写入仅在同步/分析/对话等动作后 best-effort 进行。
 
 ## 边界
 
-单一演示账号；不开放注册；PDF 原文/解析全文不持久化；对话记忆仅保存对话消息、文献清单（元数据）与分析结果，可清空；分析调用 DeepSeek 与百度 OCR；请勿上传涉密材料。公网部署、真实 60 篇/本机 50 篇长期时限、真实浏览器兼容性仍属部署前验证项。
+单一演示账号；不开放注册；PDF 原文/解析全文不持久化；对话记忆仅保存对话消息、文献清单（元数据）与分析结果，可清空；分析调用 DeepSeek 与百度 OCR；请勿上传涉密材料。真实 60 篇/本机 50 篇长期时限、Firefox/Safari/移动真机兼容仍属部署后规模化复验项。

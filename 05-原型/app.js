@@ -662,7 +662,7 @@ function renderStep4() {
   $('#step-content').innerHTML = `
     <div class="panel">
       <div class="panel-head">
-        <div><h2>分析</h2><p>原型模拟分析流程；正式版在 Hugging Face Space 后台执行，60 篇目标 60 分钟内。</p></div>
+        <div><h2>分析</h2><p>原型模拟分析流程；正式版在 Render 公网服务后台执行，60 篇目标 60 分钟内。</p></div>
         <span class="pill ${a.done ? 'ok' : (a.running ? 'warn' : 'neutral')}">${a.done ? '已完成' : (a.running ? '进行中' : '未开始')}</span>
       </div>
       <div class="analysis-hero">

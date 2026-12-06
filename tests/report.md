@@ -110,7 +110,7 @@ M2 必测用例 14/14 PASS，无失败、无阻塞项；建议提交 Accept 进�
   - `_validate_download_url("http://127.1/x.pdf")` → ALLOWED；`2130706433`、`0x7f000001`、`0177.0.0.1` 同样 ALLOWED。
   - `download_oa_pdf("http://rebind.test:<port>/secret.pdf", ...)` → 下载成功（size=803，本地文件存在）。
 - 原因：`search.py::_validate_download_url` 只检查 URL 字面主机名/字面 IP，不做 DNS 解析后 IP 校验；重定向虽逐跳校验，仍无法阻止解析到私网的主机名。`127.1` 等非规范 IPv4 写法也只按主机名放行。
-- 影响：攻击者可构造或重定向 OA 链接到内网/回环地址；公网 Space 部署下构成 SSRF，可能访问内部服务或元数据地址。
+- 影响：攻击者可构造或重定向 OA 链接到内网/回环地址；公网服务部署下构成 SSRF，可能访问内部服务或元数据地址。
 - 建议：在发起请求前及每一跳重定向前解析主机名，校验所有解析结果均为 `is_global`；拒绝非规范数字 IP；必要时固定解析结果或使用域名/IP allowlist，并防止解析与连接之间的 DNS rebinding。
 
 ### 结论（M2 修复复测）

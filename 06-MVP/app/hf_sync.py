@@ -16,7 +16,7 @@ class HFConversationSync:
     """把对话记忆快照同步到外部私有 HF Dataset。
 
     - 本地开发：HF_ENDPOINT=https://hf-mirror.com
-    - HF Space 运行时：HF_ENDPOINT=https://huggingface.co（平台内网可访问）
+    - 线上托管运行时：HF_ENDPOINT=https://huggingface.co（平台内网可访问）
     - 未配置或不可用时由调用方降级为本地/内存，并在界面提示。
     """
 

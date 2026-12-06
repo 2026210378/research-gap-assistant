@@ -72,7 +72,7 @@ class ConversationStore:
     """对话记忆存储（本地 SQLite）。
 
     正式版通过 HFConversationSync 将 snapshot 同步到外部私有 HF Dataset；
-    SQLite 只是运行期缓存，不依赖 Space 容器本地磁盘做长期持久化。
+    SQLite 只是运行期缓存，不依赖托管容器本地磁盘做长期持久化。
     """
 
     def __init__(self, db_path: str | Path):

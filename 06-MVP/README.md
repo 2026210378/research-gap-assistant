@@ -2,8 +2,8 @@
 
 > **Hands off the chores, head on the research.**
 
-- 版本：v0.7.0（M5-A 安全/限额 + translations 持久化闭环）
-- 依据：`04-PRD.md` v0.7、`01-需求确认清单.md` v0.12
+- 版本：v0.8.0（M5-A 安全/限额 + translations 持久化闭环 + Render 公网部署）
+- 依据：`04-PRD.md` v0.8、`01-需求确认清单.md` v0.13
 - 技术栈：FastAPI + SQLite（运行期缓存）+ 外部私有 HF Dataset（对话记忆持久化）+ 原生 HTML/CSS/JS
 
 ## 公网演示地址
@@ -151,8 +151,9 @@ uvicorn app.main:app --host 127.0.0.1 --port 7860
 - 所有响应设置 CSP、`X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`X-Frame-Options: DENY`；生产环境增加 HSTS。
 - 禁用 `/docs`、`/redoc`、`/openapi.json`；未处理异常返回通用中文 500，不向响应泄露路径、密钥或堆栈。
 
-## 部署（Hugging Face Spaces）
+## 部署（Render）
 
-- Space：`gap-miner-demo`（Docker，公开）；私有 Dataset：`gap-miner-memory`。
-- 在 Space 的 Settings → Secrets 中配置上述变量；`HF_ENDPOINT` 在 Space 内设为 `https://huggingface.co`，本地开发用 `https://hf-mirror.com`。
-- 公网链接记入 `06-MVP/README.md` 与交付包。
+- 托管平台：Render 免费档 Web Service；连接 GitHub `main` 分支，根目录 `06-MVP/`，Python 3.12，启动命令 `uvicorn app.main:app --host 0.0.0.0 --port $PORT`，健康检查路径 `/api/health`。
+- 常驻公网地址：https://research-gap-assistant.onrender.com ；在服务 Environment 中配置 `DEMO_PASSWORD`、`SESSION_SECRET`、`DEEPSEEK_API_KEY`、`BAIDU_OCR_API_KEY`、`BAIDU_OCR_SECRET` 等变量；`HF_ENDPOINT` 本地开发用 `https://hf-mirror.com`，线上用默认 `https://huggingface.co`。
+- 对话记忆外部存储：私有 HF Dataset `gap-miner-memory`（或等价外部数据库）；`HF_TOKEN` 未配置时降级为当次会话内存，不影响启动与主要功能。
+- 免费档闲置约 15 分钟休眠，冷启动约 1 分钟；公网链接记入 `06-MVP/README.md` 与交付包。

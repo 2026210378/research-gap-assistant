@@ -1,51 +1,34 @@
-# ===== 密钥 / 凭证（禁止入库）=====
+# 密钥与本地数据（绝不入仓）
 .env
 .env.*
 !.env.example
 secrets.env
 *.key
 *.pem
-*.pfx
-*token*
-*secret*
-*credential*
 
-# ===== 运行数据 / 数据库 =====
+# 运行数据
 06-MVP/data/
 06-MVP/backups/
-backups/
 *.db
-*.db-shm
-*.db-wal
 *.sqlite
 *.sqlite3
 
-# ===== Python / 虚拟环境 / 缓存 =====
+# Python
 __pycache__/
 *.py[cod]
 .venv/
-.venv*/
+.venv312/
 venv/
 .pytest_cache/
 .mypy_cache/
 
-# ===== 压缩包 / 二进制交付包 =====
-*.zip
-*.rar
-*.7z
-# 版本快照必须入库（不含密钥/数据）
-!versions/*.zip
-
-# ===== 文档原件（只保留 markdown 过程记录）=====
-*.pdf
-*.docx
-*.xlsx
-*.pptx
-
-# ===== 临时 / 日志 / 系统文件 =====
-*.tmp
-*.log
-*.cache
-.DS_Store
-Thumbs.db
+# 前端/工具
 node_modules/
+.DS_Store
+*.log
+
+# 个人导出稿与中间素材（本地留档，不入公开仓库）
+*_202612031510.md
+*_202612040500.md
+05-原型.zip
+UI示范图.jpg
